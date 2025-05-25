@@ -4,6 +4,9 @@ import Register from "../Components/Register";
 import Home from "../Components/Home";
 import Login from "../Components/Login";
 import ErrorPage from "../Components/ErrorPage";
+import BrowseTask from "../Components/BrowseTask";
+import AddTask from "../Components/AddTask";
+import PostedTask from "../Components/PostedTask";
 
 const router = createBrowserRouter([
     {
@@ -21,6 +24,18 @@ const router = createBrowserRouter([
             {
                 path: "/login",
                 element: <Login />
+            },
+             {
+                path: "/browse-task",
+                element: <BrowseTask />
+            },
+            {
+                path: "/add-task",
+                element: <AddTask />
+            },
+            {
+                path: "/posted-task",
+                element: <PostedTask />
             },
         ],
     },
