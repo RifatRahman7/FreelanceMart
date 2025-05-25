@@ -6,7 +6,6 @@ import Footer from './Footer';
 const Home = () => {
     return (
         <div>
-            <h1>home</h1>
             <Navbar></Navbar>
             <Banner></Banner>
             <Footer></Footer>

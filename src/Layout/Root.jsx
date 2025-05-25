@@ -1,10 +1,8 @@
-import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 
 const Root = () => {
     return (
         <div>
-            {/* You can add a header or navigation here */}
             <Outlet />
         </div>
     );
