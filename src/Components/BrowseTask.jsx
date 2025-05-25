@@ -5,7 +5,7 @@ const BrowseTask = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <h1>this is browse task page</h1>
+            <h1>BROWSE TASK</h1>
         </div>
     );
 };

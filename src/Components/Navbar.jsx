@@ -44,10 +44,10 @@ const Navbar = () => {
 
                     <div className="hidden md:flex">
                         <Link
-                            to="/login"
+                            to="/register"
                             className="text-gray-800 font-semibold hover:text-blue-600 transition duration-200"
                         >
-                            Login/Signup
+                            Register
                         </Link>
                     </div>
 
