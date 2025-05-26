@@ -28,7 +28,7 @@ const slides = [
 
 const BannerSlider = () => {
   return (
-    <div className="w-full">
+    <div className="w-full pop">
       <Swiper
         modules={[Navigation, Pagination, Autoplay]}
         autoplay={{ delay: 4000 }}
@@ -40,15 +40,15 @@ const BannerSlider = () => {
         {slides.map((slide, idx) => (
           <SwiperSlide key={idx}>
             <div
-              className="h-full bg-cover bg-center flex flex-col justify-center items-start text-left px-6 md:px-20"
+              className="pop h-full bg-cover bg-center flex flex-col justify-center items-start text-left px-6 md:px-20"
               style={{
                 backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.2)), url(${slide.image})`,
               }}
             >
               <div className="max-w-xl text-white">
-                <h2 className="text-3xl md:text-5xl font-extrabold mb-4">{slide.title}</h2>
-                <p className="text-lg md:text-xl mb-6">{slide.description}</p>
-                <button className="bg-blue-600 hover:bg-blue-800 text-white py-3 px-6 rounded-lg font-semibold transition duration-200">
+                <h2 className="pop text-3xl md:text-5xl font-extrabold mb-4">{slide.title}</h2>
+                <p className="pop text-lg md:text-xl mb-6">{slide.description}</p>
+                <button className="bg-blue-600 hover:bg-blue-800 text-white pop py-3 px-6 rounded-lg font-semibold transition duration-200">
                   {slide.button}
                 </button>
               </div>
