@@ -1,13 +1,13 @@
 import React from 'react';
 import Navbar from './Navbar';
-import Banner from './Banner';
 import Footer from './Footer';
+import BannerSlider from './BannerSlider';
 
 const Home = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <Banner></Banner>
+            <BannerSlider></BannerSlider>
             <Footer></Footer>
         </div>
     );
