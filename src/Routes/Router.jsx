@@ -7,6 +7,7 @@ import ErrorPage from "../Components/ErrorPage";
 import BrowseTask from "../Components/BrowseTask";
 import AddTask from "../Components/AddTask";
 import PostedTask from "../Components/PostedTask";
+import TaskDetails from "../Components/TaskDetails";
 
 const router = createBrowserRouter([
     {
@@ -25,7 +26,7 @@ const router = createBrowserRouter([
                 path: "/login",
                 element: <Login />
             },
-             {
+            {
                 path: "/browse-task",
                 element: <BrowseTask />
             },
@@ -37,11 +38,15 @@ const router = createBrowserRouter([
                 path: "/posted-task",
                 element: <PostedTask />
             },
+            {
+                path: "task/:id",
+                element: <TaskDetails />
+            },
         ],
     },
     {
         path: "/*",
         element: <ErrorPage />
-    }
+    },
 ]);
 export default router;
