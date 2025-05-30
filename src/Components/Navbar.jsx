@@ -19,7 +19,7 @@ const Navbar = () => {
             : "text-gray-800 font-semibold hover:text-blue-600 transition duration-200";
 
     return (
-        <nav className="bg-white shadow-md pop">
+        <nav className="bg-white shadow-md pop  sticky top-0 z-50">
             <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
 
