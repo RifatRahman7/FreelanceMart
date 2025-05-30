@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
@@ -13,42 +13,47 @@ const Navbar = () => {
         { name: 'My Posted Tasks', path: '/posted-task' },
     ];
 
+    const linkClass = ({ isActive }) =>
+        isActive
+            ? "text-blue-600 font-semibold"
+            : "text-gray-800 font-semibold hover:text-blue-600 transition duration-200";
+
     return (
         <nav className="bg-white shadow-md pop">
             <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
 
-                    {/* Logo - Left */}
                     <div className="flex items-center space-x-2 flex-shrink-0">
                         <img
                             src="https://i.ibb.co/SXKjtyLM/freelance-Mart-logo-title1.png"
                             alt="FreelanceMart Logo"
                             className="h-8 w-8"
                         />
-                        <Link to="/" className="text-2xl font-bold text-blue-600">
+                        <NavLink to="/" className="text-2xl font-bold text-blue-600">
                             FreelanceMart
-                        </Link>
+                        </NavLink>
                     </div>
 
                     <div className="hidden md:flex space-x-6">
                         {centerLinks.map(link => (
-                            <Link
+                            <NavLink
                                 key={link.name}
                                 to={link.path}
-                                className="text-gray-800 font-semibold hover:text-blue-600 transition duration-200"
+                                className={linkClass}
+                                end={link.path === '/'}
                             >
                                 {link.name}
-                            </Link>
+                            </NavLink>
                         ))}
                     </div>
 
                     <div className="hidden md:flex">
-                        <Link
+                        <NavLink
                             to="/register"
-                            className="text-gray-800 font-semibold hover:text-blue-600 transition duration-200"
+                            className={linkClass}
                         >
                             Register
-                        </Link>
+                        </NavLink>
                     </div>
 
                     <div className="md:hidden">
@@ -63,15 +68,16 @@ const Navbar = () => {
                 className={`md:hidden bg-white px-4 pb-4 space-y-2 transform transition-all duration-300 ease-in-out origin-top ${isOpen ? 'scale-y-100 opacity-100 max-h-[500px]' : 'scale-y-0 opacity-0 max-h-0 overflow-hidden'
                     }`}
             >
-                {[...centerLinks, { name: 'Login/Signup', path: '/login' }].map(link => (
-                    <Link
+                {[...centerLinks, { name: 'Register', path: '/register' }].map(link => (
+                    <NavLink
                         key={link.name}
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        className="block text-gray-800 font-semibold hover:text-blue-600 transition duration-200"
+                        className={linkClass}
+                        end={link.path === '/'}
                     >
                         {link.name}
-                    </Link>
+                    </NavLink>
                 ))}
             </div>
         </nav>

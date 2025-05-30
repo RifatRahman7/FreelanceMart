@@ -6,7 +6,6 @@ const Footer = () => {
     <footer className="bg-gray-900 text-white px-6 py-10 md:px-20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
 
-        {/* Contact Info */}
         <div>
           <h2 className="text-xl font-bold mb-4 text-blue-400">Contact Us</h2>
           <p className="flex items-center gap-2"><FaMapMarkerAlt className="text-blue-400" /> Dhaka, Bangladesh</p>
@@ -14,7 +13,6 @@ const Footer = () => {
           <p className="flex items-center gap-2"><FaPhone className="text-blue-400" /> +880 1234 567890</p>
         </div>
 
-        {/* Terms & Info */}
         <div>
           <h2 className="text-xl font-bold mb-4 text-blue-400">Terms & Info</h2>
           <ul className="space-y-2 text-gray-300">
@@ -25,7 +23,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Social Media */}
         <div>
           <h2 className="text-xl font-bold mb-4 text-blue-400">Follow Us</h2>
           <div className="flex space-x-4">
@@ -42,7 +39,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom bar */}
       <div className="mt-10 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm">
         © {new Date().getFullYear()} FreelanceMart. All rights reserved.
       </div>
