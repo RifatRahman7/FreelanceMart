@@ -7,7 +7,7 @@ const Register = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <div className="hero bg-gradient-to-b from-blue-500 to-purple-600 min-h-screen flex items-center justify-center">
+            <div className="hero bg-gradient-to-b from-green-500 to-blue-400 min-h-screen flex items-center justify-center">
         <div className="card bg-white w-full max-w-2xl shadow-2xl rounded-lg p-10">
           <div className="text-center">
             <h1 className="pop text-4xl md:text-[42px] font-extrabold text-gray-800 mb-2">Please Register!</h1>
@@ -28,7 +28,7 @@ const Register = () => {
               <input type="password" name="password" placeholder="Enter your password" className="pop input input-bordered w-full p-4 text-xl rounded-lg mb-2" required />
               {/* {passwordError && <p className="text-sm text-red-600 mb-2">{passwordError}</p>} */}
 
-              <button type="submit" className="pop btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+              <button type="submit" className="pop btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-gradient-to-b from-green-500 to-blue-400 hover:bg-blue-500 text-white">
                 Register
               </button>
             </fieldset>
