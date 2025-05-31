@@ -28,7 +28,7 @@ const Register = () => {
               <input type="password" name="password" placeholder="Enter your password" className="pop input input-bordered w-full p-4 text-xl rounded-lg mb-2" required />
               {/* {passwordError && <p className="text-sm text-red-600 mb-2">{passwordError}</p>} */}
 
-              <button type="submit" className="pop btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-gradient-to-b from-green-500 to-blue-400 hover:bg-blue-500 text-white">
+              <button type="submit" className="pop btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-gradient-to-b from-green-500 to-blue-400 hover:bg-blue-500 text-white mt-5">
                 Register
               </button>
             </fieldset>

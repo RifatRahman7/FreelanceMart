@@ -3,12 +3,16 @@ import Navbar from './Navbar';
 import BannerSlider from './BannerSlider';
 import Footer from './Footer';
 import FeaturedTasks from './FeaturedTasks';
+import WhyChooseUs from './WhyChooseUs';
+import TopCategories from './TopCategories';
 const Home = () => {
     return (
         <div>
             <Navbar></Navbar>
             <BannerSlider></BannerSlider>
             <FeaturedTasks></FeaturedTasks>
+            <WhyChooseUs></WhyChooseUs>
+            <TopCategories></TopCategories>
             <Footer></Footer>
         </div>
     );

@@ -65,7 +65,7 @@ const Navbar = () => {
             </div>
 
             <div
-                className={`md:hidden bg-white px-4 pb-4 space-y-2 transform transition-all duration-300 ease-in-out origin-top ${isOpen ? 'scale-y-100 opacity-100 max-h-[500px]' : 'scale-y-0 opacity-0 max-h-0 overflow-hidden'
+                className={`md:hidden flex flex-col items-start bg-white px-4 pb-4 space-y-2 transform transition-all duration-300 ease-in-out origin-top ${isOpen ? 'scale-y-100 opacity-100 max-h-[500px]' : 'scale-y-0 opacity-0 max-h-0 overflow-hidden'
                     }`}
             >
                 {[...centerLinks, { name: 'Register', path: '/register' }].map(link => (

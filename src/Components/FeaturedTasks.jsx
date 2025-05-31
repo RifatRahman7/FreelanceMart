@@ -82,9 +82,9 @@ const FeaturedTasks = () => {
   );
   const topTasks = sortedTasks.slice(0, 6);
   return (
-    <section className="py-16 bg-gradient-to-br from-green-400 via-blue-500 to-indigo-600 text-white">
+    <section className="py-16 bg-gradient-to-br from-green-400 via-blue-500 to-green-500 text-white">
       <div className="max-w-6xl mx-auto px-4">
-        <h2 className="pop text-3xl font-bold text-center mb-10">
+        <h2 className="pop text-4xl font-bold text-center mb-10">
           🌟 Featured Tasks
         </h2>
 
