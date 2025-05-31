@@ -5,6 +5,7 @@ import Footer from './Footer';
 import FeaturedTasks from './FeaturedTasks';
 import WhyChooseUs from './WhyChooseUs';
 import TopCategories from './TopCategories';
+import HowItWorks from './HowItWorks';
 const Home = () => {
     return (
         <div>
@@ -13,6 +14,7 @@ const Home = () => {
             <FeaturedTasks></FeaturedTasks>
             <WhyChooseUs></WhyChooseUs>
             <TopCategories></TopCategories>
+            <HowItWorks></HowItWorks>
             <Footer></Footer>
         </div>
     );
