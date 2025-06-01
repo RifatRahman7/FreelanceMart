@@ -55,7 +55,7 @@ const BannerSlider = () => {
                 <h2 className="pop text-3xl md:text-5xl font-extrabold mb-4">{slide.title}</h2>
                 <p className="pop text-lg md:text-xl mb-6">{slide.description}</p>
                 <button
-                  className="bg-blue-600 hover:bg-blue-800 text-white pop py-3 px-6 rounded-lg font-semibold transition duration-200"
+                  className="bg-blue-600 btn hover:bg-blue-800 text-white pop py-3 px-6 rounded-lg font-semibold transition duration-200"
                   onClick={() => navigate(slide.path)}
                 >
                   {slide.button}
