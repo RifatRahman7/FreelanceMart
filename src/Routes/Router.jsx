@@ -16,23 +16,28 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Home />
+                element: <Home />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
             {
                 path: "/register",
-                element: <Register />
+                element: <Register />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
             {
                 path: "/login",
-                element: <Login />
+                element: <Login />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
             {
                 path: "/browse-task",
-                element: <BrowseTask />
+                element: <BrowseTask />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
             {
                 path: "/add-task",
-                element: <AddTask />
+                element: <AddTask />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
             {
                 path: "/posted-task",
@@ -40,7 +45,8 @@ const router = createBrowserRouter([
             },
             {
                 path: "task/:id",
-                element: <TaskDetails />
+                element: <TaskDetails />,
+                hydrateFallbackElement: <div className="flex items-center"><span className="loading loading-bars loading-xl"></span></div>,
             },
         ],
     },

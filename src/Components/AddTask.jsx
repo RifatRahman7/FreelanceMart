@@ -1,17 +1,21 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+// import { data } from "react-router";
+import { toast } from "react-toastify";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const AddTask = () => {
-  const [formData, setFormData] = useState({
-    title: "",
-    category: "",
-    description: "",
-    deadline: "",
-    budget: "",
-    userName: "",
-    userEmail: "",
-  });
+    const { user}=useContext(AuthContext);
+//   const [formData, setFormData] = useState({
+//     title: "",
+//     category: "",
+//     description: "",
+//     deadline: "",
+//     budget: "",
+//     userName: "",
+//     userEmail: "",
+//   });
 
   const categories = [
     "Web Development",
@@ -22,18 +26,37 @@ const AddTask = () => {
     "Video Editing",
   ];
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+//     setFormData((prev) => ({
+//       ...prev,
+//       [name]: value,
+//     }));
+//   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    //  backend/Firebase submission logic
+    const form= e.target;
+    const formData = new FormData(form);
+    const newTask= Object.fromEntries(formData.entries());
     console.log("Submitted Task:", formData);
-    // Here, you can integrate backend/Firebase submission logic
+    fetch('http://localhost:3000/tasks', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newTask),
+    })
+
+    .then(response => response.json())
+    .then(data => {
+        if(data.insertedId){
+            toast.success("Task added successfully!");
+            form.reset();
+        }
+    })
   };
 
   return (
@@ -49,8 +72,8 @@ const AddTask = () => {
               type="text"
               name="title"
               required
-              value={formData.title}
-              onChange={handleChange}
+            //   value={formData.title}
+            //   onChange={handleChange}
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
               placeholder="Enter task title"
             />
@@ -60,8 +83,8 @@ const AddTask = () => {
             <label className="block pop text-gray-700 font-medium text-xl mb-1">Category</label>
             <select
               name="category"
-              value={formData.category}
-              onChange={handleChange}
+            //   value={formData.category}
+            //   onChange={handleChange}
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
             >
               {categories.map((cat) => (
@@ -74,8 +97,8 @@ const AddTask = () => {
             <label className="block pop text-gray-700 font-medium text-xl mb-1">Description</label>
             <textarea
               name="description"
-              value={formData.description}
-              onChange={handleChange}
+            //   value={formData.description}
+            //   onChange={handleChange}
               rows="4"
               required
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
@@ -88,8 +111,8 @@ const AddTask = () => {
             <input
               type="date"
               name="deadline"
-              value={formData.deadline}
-              onChange={handleChange}
+            //   value={formData.deadline}
+            //   onChange={handleChange}
               required
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
             />
@@ -100,8 +123,8 @@ const AddTask = () => {
             <input
               type="text"
               name="budget"
-              value={formData.budget}
-              onChange={handleChange}
+            //   value={formData.budget}
+            //   onChange={handleChange}
               required
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
               placeholder="$100 - $500"
@@ -113,8 +136,9 @@ const AddTask = () => {
             <input
               type="text"
               name="userName"
-              value={formData.userName}
-              onChange={handleChange}
+              value={user.displayName}
+              readOnly
+            //   onChange={handleChange}
               required
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
               placeholder="Enter your name"
@@ -126,8 +150,9 @@ const AddTask = () => {
             <input
               type="email"
               name="userEmail"
-              value={formData.userEmail}
-              onChange={handleChange}
+               value={user.email}
+               readOnly
+            //   onChange={handleChange}
               required
               className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
               placeholder="Enter your email"

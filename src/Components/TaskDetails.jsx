@@ -109,7 +109,7 @@ const TaskDetails = () => {
                 <p className="pop mb-6 text-gray-800"><span className="font-semibold text-purple-600">Description:</span> {task.description}</p>
                 <div className="flex gap-4">
                     <button
-                        className="pop px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition hover:scale-105"
+                        className="pop btn px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition hover:scale-105"
                         onClick={() => navigate(-1)}
                     >
                         Previous page

@@ -67,23 +67,27 @@ const Navbar = () => {
                     </div>
 
                     {/* Right corner */}
-                    <div className="hidden md:flex items-center space-x-4">
+                    <div className="hidden md:flex items-center space-x-4 relative">
                         {user ? (
-                            <>
-                                <NavLink to="/profile">
-                                    <img
-                                        src={user.photoURL || profileLogo}
-                                        alt="Profile"
-                                        className="w-9 h-9 rounded-full border-2 border-blue-500"
-                                    />
-                                </NavLink>
-                                <button
-                                    onClick={handleLogout}
-                                    className="py-2 px-4 text-sm font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white"
-                                >
-                                    Logout
-                                </button>
-                            </>
+                            <div className="relative group">
+                                <img
+                                    src={user.photoURL || profileLogo}
+                                    alt="Profile"
+                                    className="w-9 h-9 rounded-full border-2 border-blue-500 cursor-pointer"
+                                />
+                                {/* Hover Dropdown */}
+                                <div className="absolute right-0 mt-2 w-52 bg-white rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
+                                    <div className="px-4 py-2 border-b text-gray-700 font-semibold">
+                                        {user.displayName || 'Anonymous'}
+                                    </div>
+                                    <button
+                                        onClick={handleLogout}
+                                        className="w-full text-left px-4 py-2 mt-1 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 transition duration-200"
+                                    >
+                                        Sign Out
+                                    </button>
+                                </div>
+                            </div>
                         ) : isOnRegisterPage ? (
                             <NavLink to="/login" className={linkClass}>
                                 Login
@@ -139,9 +143,9 @@ const Navbar = () => {
                                 handleLogout();
                                 setIsOpen(false);
                             }}
-                            className="w-full text-left py-2 px-4 text-sm font-bold rounded-lg bg-red-600 hover:bg-red-700 text-white"
+                            className="text-sm font-medium bg-red-600 text-white px-3 py-1.5 rounded-md hover:bg-red-700 transition duration-200"
                         >
-                            Logout
+                            Sign Out
                         </button>
                     </>
                 ) : isOnRegisterPage ? (
