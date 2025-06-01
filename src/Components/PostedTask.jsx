@@ -18,7 +18,7 @@ const PostedTask = () => {
                 .then(res => res.json())
                 .then(data => {
                     console.log("My Tasks:", data);
-                    setMyTasks(data)
+                    setMyTasks(data);
                 })
                 .catch(err => console.error("Error fetching tasks:", err));
         }
@@ -52,39 +52,38 @@ const PostedTask = () => {
                         toast.error("Failed to delete task.");
                     });
             }
-        })
-    }
-
+        });
+    };
 
     return (
         <div>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500  px-4 py-10">
+            <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500 px-4 py-10">
                 <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-6">
                     <h2 className="text-3xl font-bold text-center text-gray-800 mb-6 pop">My Posted Tasks</h2>
 
                     {myTasks.length === 0 ? (
                         <p className="text-center text-gray-500 text-lg pop">You haven’t posted any tasks yet.</p>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="min-w-full font-[600] text-left text-gray-700">
-                                <thead className="bg-blue-600 text-white text-base pop">
+                        <div className="w-full overflow-x-auto">
+                            <table className="min-w-full text-sm sm:text-base text-left text-gray-700">
+                                <thead className="bg-blue-600 text-white pop">
                                     <tr>
-                                        <th className="pop text-lg  py-3 px-4">Title</th>
-                                        <th className="pop py-3 px-4">Category</th>
-                                        <th className="pop py-3 px-4">Budget</th>
-                                        <th className="pop py-3 px-4">Deadline</th>
-                                        <th className="pop py-3 px-4 text-center">Actions</th>
+                                        <th className="py-3 px-4 pop text-lg">Title</th>
+                                        <th className="py-3 px-4 pop">Category</th>
+                                        <th className="py-3 px-4 pop">Budget</th>
+                                        <th className="py-3 px-4 pop">Deadline</th>
+                                        <th className="py-3 px-4 pop text-center">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {myTasks.map(task => (
                                         <tr key={task._id} className="border-b hover:bg-blue-50 transition duration-200">
-                                            <td className="pop text-lg font-bold py-3 px-4">{task.title}</td>
-                                            <td className="pop text-lg font-bold py-3 px-4">{task.category}</td>
-                                            <td className="pop text-lg font-bold py-3 px-4">{task.budget}</td>
-                                            <td className="pop text-lg font-bold py-3 px-4">{task.deadline}</td>
-                                            <td className="pop text-lg font-bold py-3 px-4 flex flex-wrap gap-2 justify-center">
+                                            <td className="py-3 px-4 pop font-semibold">{task.title}</td>
+                                            <td className="py-3 px-4 pop font-semibold">{task.category}</td>
+                                            <td className="py-3 px-4 pop font-semibold">{task.budget}</td>
+                                            <td className="py-3 px-4 pop font-semibold">{task.deadline}</td>
+                                            <td className="py-3 md:py-3 px-4 pop flex flex-wrap gap-2 justify-center">
                                                 <button
                                                     onClick={() => navigate(`/update-task/${task._id}`)}
                                                     className="btn bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md font-semibold"
@@ -92,7 +91,7 @@ const PostedTask = () => {
                                                     Update
                                                 </button>
                                                 <button
-                                                       onClick={() => handleDelete(task._id)}
+                                                    onClick={() => handleDelete(task._id)}
                                                     className="btn bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md font-semibold"
                                                 >
                                                     Delete

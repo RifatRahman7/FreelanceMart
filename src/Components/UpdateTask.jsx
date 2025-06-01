@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { toast } from "react-toastify";
+import Loader from "./Loader";
 
 const UpdateTask = () => {
     const { id } = useParams();
@@ -44,7 +45,7 @@ const UpdateTask = () => {
         const updatedTask = Object.fromEntries(formData.entries());
 
         fetch(`http://localhost:3000/tasks/${id}`, {
-            method: "PATCH", // ✅ use PATCH not PUT
+            method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
             },
@@ -66,15 +67,17 @@ const UpdateTask = () => {
     };
 
     if (!taskData) {
-        return <p className="text-center mt-10 text-lg">Loading...</p>;
+        return (
+            <Loader></Loader>
+        );
     }
 
     return (
         <div>
             <Navbar />
             <div className="min-h-screen bg-gradient-to-tr from-indigo-500 via-green-400 to-blue-400 flex items-center justify-center py-10 px-4">
-                <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg p-8">
-                    <h2 className="text-3xl pop font-bold text-center text-gray-800 mb-6">
+                <div className="w-full max-w-2xl bg-gray-100 rounded-xl shadow-lg p-8">
+                    <h2 className="text-4xl pop font-bold text-center text-gray-800 mb-6">
                         Update Task
                     </h2>
                     <form onSubmit={handleSubmit} className="space-y-5">
@@ -85,7 +88,7 @@ const UpdateTask = () => {
                                 name="title"
                                 defaultValue={taskData.title}
                                 required
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -94,7 +97,7 @@ const UpdateTask = () => {
                             <select
                                 name="category"
                                 defaultValue={taskData.category}
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             >
                                 {categories.map((cat) => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -109,7 +112,7 @@ const UpdateTask = () => {
                                 rows="4"
                                 required
                                 defaultValue={taskData.description}
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -120,7 +123,7 @@ const UpdateTask = () => {
                                 name="image"
                                 defaultValue={taskData.image}
                                 required
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -131,7 +134,7 @@ const UpdateTask = () => {
                                 name="deadline"
                                 defaultValue={formatDate(taskData.deadline)}
                                 required
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -142,7 +145,7 @@ const UpdateTask = () => {
                                 name="budget"
                                 defaultValue={taskData.budget}
                                 required
-                                className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -154,7 +157,7 @@ const UpdateTask = () => {
                                 defaultValue={taskData.userName}
                                 readOnly
                                 required
-                                className="w-full pop p-3 bg-gray-100 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 bg-gray-100 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
@@ -166,13 +169,13 @@ const UpdateTask = () => {
                                 defaultValue={taskData.userEmail}
                                 readOnly
                                 required
-                                className="w-full pop p-3 bg-gray-100 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 bg-gray-100 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <button
                             type="submit"
-                            className="w-full pop btn bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-md text-xl mt-3 transition duration-200"
+                            className="w-full pop btn bg-green-500 hover:bg-green-700 text-white font-semibold py-3 rounded-lg text-xl mt-3 transition duration-200"
                         >
                             Update Task
                         </button>

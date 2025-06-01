@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { toast } from "react-toastify";
 import { AuthContext } from "../Provider/AuthProvider";
+import Swal from "sweetalert2";
 
 const AddTask = () => {
     const { user } = useContext(AuthContext);
@@ -32,9 +33,20 @@ const AddTask = () => {
             .then((response) => response.json())
             .then((data) => {
                 if (data.insertedId) {
+                    Swal.fire({
+                        title: "Success!",
+                        text: "Task has been added successfully.",
+                        icon: "success",
+                        confirmButtonColor: "#3085d6",
+                        confirmButtonText: "OK",
+                    });
                     toast.success("Task added successfully!");
                     form.reset();
                 }
+            })
+            .catch((err) => {
+                console.error("Error adding task:", err);
+                toast.error("Failed to add task.");
             });
     };
 
@@ -88,6 +100,7 @@ const AddTask = () => {
                                 placeholder="Describe what needs to be done..."
                             />
                         </div>
+
                         <div>
                             <label className="block pop text-gray-700 font-medium text-xl mb-1">
                                 Image URL
@@ -100,7 +113,6 @@ const AddTask = () => {
                                 placeholder="Enter image URL"
                             />
                         </div>
-
 
                         <div>
                             <label className="block pop text-gray-700 font-medium text-xl mb-1">
@@ -154,7 +166,6 @@ const AddTask = () => {
                                 className="w-full pop p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
-
 
                         <button
                             type="submit"

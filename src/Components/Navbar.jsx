@@ -40,7 +40,6 @@ const Navbar = () => {
         <nav className="bg-white shadow-md pop sticky top-0 z-50">
             <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
-                    {/* Logo */}
                     <div className="flex items-center space-x-2 flex-shrink-0">
                         <img
                             src="https://i.ibb.co/SXKjtyLM/freelance-Mart-logo-title1.png"
@@ -52,7 +51,6 @@ const Navbar = () => {
                         </NavLink>
                     </div>
 
-                    {/* Center Links */}
                     <div className="hidden md:flex space-x-6">
                         {centerLinks.map(link => (
                             <NavLink
@@ -66,7 +64,6 @@ const Navbar = () => {
                         ))}
                     </div>
 
-                    {/* Right corner */}
                     <div className="hidden md:flex items-center space-x-4 relative">
                         {user ? (
                             <div className="relative group">
@@ -75,14 +72,13 @@ const Navbar = () => {
                                     alt="Profile"
                                     className="w-9 h-9 rounded-full border-2 border-blue-500 cursor-pointer"
                                 />
-                                {/* Hover Dropdown */}
-                                <div className="absolute right-0 mt-2 w-52 bg-white rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
-                                    <div className="px-4 py-2 border-b text-gray-700 font-semibold">
+                                <div className="absolute right-0  w-50 bg-white rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
+                                    <div className="px-4 bg-amber-500 rounded-md py-2 text-white font-semibold">
                                         {user.displayName || 'Anonymous'}
                                     </div>
                                     <button
                                         onClick={handleLogout}
-                                        className="w-full text-left px-4 py-2 mt-1 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 transition duration-200"
+                                        className="w-full btn text-left px-4 py-2 mt-1 text-sm bg-red-500 text-white rounded-md hover:bg-red-600 transition duration-200"
                                     >
                                         Sign Out
                                     </button>
@@ -131,11 +127,11 @@ const Navbar = () => {
 
                 {user ? (
                     <>
-                        <NavLink to="/profile" onClick={() => setIsOpen(false)}>
+                        <NavLink to="/" onClick={() => setIsOpen(false)}>
                             <img
                                 src={user.photoURL || profileLogo}
                                 alt="Profile"
-                                className="w-9 h-9 rounded-full border-2 border-blue-500 mt-2"
+                                className="w-10 h-10 rounded-full border-2 border-blue-500 mt-2"
                             />
                         </NavLink>
                         <button
@@ -143,7 +139,7 @@ const Navbar = () => {
                                 handleLogout();
                                 setIsOpen(false);
                             }}
-                            className="text-sm font-medium bg-red-600 text-white px-3 py-1.5 rounded-md hover:bg-red-700 transition duration-200"
+                            className="text-sm font-medium btn bg-red-600 text-white px-3 py-1.5 rounded-md hover:bg-red-700 transition duration-200"
                         >
                             Sign Out
                         </button>
