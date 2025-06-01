@@ -5,7 +5,7 @@ const PostedTask = () => {
     return (
         <div>
             <Navbar></Navbar>
-            <h1>POSTED TASK</h1>
+            <h1>Posted Task</h1>
         </div>
     );
 };
