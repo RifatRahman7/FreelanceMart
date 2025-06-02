@@ -48,33 +48,33 @@ const Login = () => {
   };
 
   return (
-    <div>
+    <div className="bg-gradient-to-b from-green-500 to-blue-400 dark:from-gray-800 dark:to-gray-900 min-h-screen">
       {/* <Helmet>
         <title>Login</title>
       </Helmet> */}
       <ToastContainer theme="colored" />
       <Navbar />
-      <div className="pop hero bg-gradient-to-b from-green-500 to-blue-400 min-h-screen flex items-center justify-center">
-        <div className="card bg-white w-full max-w-2xl shadow-2xl rounded-lg p-10">
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="card w-full max-w-2xl shadow-2xl rounded-lg p-10 bg-white dark:bg-gray-800">
           <div className="text-center">
-            <h1 className="text-4xl font-extrabold text-gray-800 mb-2">Please Login!</h1>
+            <h1 className="text-4xl font-extrabold text-gray-800 dark:text-white mb-2">Please Login!</h1>
           </div>
           <div className="card-body">
             <form onSubmit={handleLogin}>
-              <fieldset className="fieldset">
-                <label className="label text-xl font-semibold text-gray-700">Email</label>
+              <fieldset>
+                <label className="label text-xl font-semibold text-gray-700 dark:text-gray-200">Email</label>
                 <input
                   type="email"
-                  className="input input-bordered w-full p-4 text-xl rounded-lg mb-6"
+                  className="input input-bordered w-full p-4 text-xl rounded-lg mb-6 bg-white dark:bg-gray-700 dark:text-white"
                   placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                 />
-                <label className="label text-xl font-semibold text-gray-700">Password</label>
+                <label className="label text-xl font-semibold text-gray-700 dark:text-gray-200">Password</label>
                 <input
                   type="password"
-                  className="input input-bordered w-full p-4 text-xl rounded-lg mb-4"
+                  className="input input-bordered w-full p-4 text-xl rounded-lg mb-4 bg-white dark:bg-gray-700 dark:text-white"
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -86,7 +86,7 @@ const Login = () => {
                 </div>
                 <button
                   type="submit"
-                  className="btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-gradient-to-b from-green-500 to-blue-400 hover:bg-blue-700 text-white"
+                  className="btn w-full py-4 text-xl font-bold rounded-lg bg-gradient-to-b from-green-500 to-blue-400 hover:opacity-90 text-white"
                 >
                   Login
                 </button>
@@ -94,7 +94,7 @@ const Login = () => {
             </form>
             <button
               onClick={handleGoogleLogin}
-              className="mt-4 btn btn-primary w-full py-4 text-xl font-bold rounded-lg bg-white hover:bg-blue-100 text-white flex items-center justify-center space-x-3"
+              className="mt-4 w-full py-4 text-xl btn font-bold rounded-lg bg-white dark:bg-gray-700 hover:bg-blue-100 dark:hover:bg-gray-600 text-gray-800 dark:text-white flex items-center justify-center space-x-3"
             >
               <img
                 src="https://i.ibb.co.com/5xMMFjjG/Google-G-logo-svg.png"
@@ -105,7 +105,7 @@ const Login = () => {
               <span className="text-green-500">Google</span>
             </button>
             <div className="text-center mt-8">
-              <p className="text-gray-600 text-lg">
+              <p className="text-gray-600 dark:text-gray-300 text-lg">
                 Don't have an account?
                 <NavLink to="/register">
                   <span className="text-blue-500 font-medium link link-hover ml-1">Register here!</span>

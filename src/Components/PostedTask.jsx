@@ -54,21 +54,22 @@ const PostedTask = () => {
     return (
         <div>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500 px-4 py-10">
-                <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-4 sm:p-6">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-6 pop">
+            <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500 px-4 py-10 dark:from-gray-800 dark:via-gray-900 dark:to-gray-950">
+                <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-4 sm:p-6 dark:bg-gray-800">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-6 pop dark:text-white">
                         My Posted Tasks
                     </h2>
 
                     {myTasks.length === 0 ? (
-                        <p className="text-center text-gray-500 text-sm sm:text-lg pop">
+                        <p className="text-center text-gray-500 text-sm sm:text-lg pop dark:text-gray-300">
                             You haven’t posted any tasks yet.
                         </p>
                     ) : (
                         <div className="w-full">
+                            {/* Desktop Table */}
                             <div className="hidden md:block overflow-x-auto">
-                                <table className="min-w-full text-md text-left text-gray-700">
-                                    <thead className="bg-blue-600 text-white pop">
+                                <table className="min-w-full text-md text-left text-gray-700 dark:text-white">
+                                    <thead className="bg-blue-600 text-white pop dark:bg-blue-700">
                                         <tr>
                                             <th className="py-3 px-4">Title</th>
                                             <th className="py-3 px-4">Category</th>
@@ -80,7 +81,7 @@ const PostedTask = () => {
                                         {myTasks.map(task => (
                                             <tr
                                                 key={task._id}
-                                                className="border-b hover:bg-blue-50 transition duration-200"
+                                                className="border-b hover:bg-blue-50 dark:hover:bg-gray-700 transition duration-200"
                                             >
                                                 <td className="py-3 px-4 font-semibold">{task.title}</td>
                                                 <td className="py-3 px-4 font-semibold">{task.category}</td>
@@ -111,23 +112,24 @@ const PostedTask = () => {
                                 </table>
                             </div>
 
+                            {/* Mobile Cards */}
                             <div className="md:hidden space-y-4">
                                 {myTasks.map(task => (
                                     <div
                                         key={task._id}
-                                        className="bg-white rounded-md shadow-md p-3 space-y-2 text-sm"
+                                        className="bg-white dark:bg-gray-700 rounded-md shadow-md p-3 space-y-2 text-sm"
                                     >
                                         <div>
-                                            <span className="font-semibold text-gray-600">Title: </span>
-                                            <span className="text-gray-800">{task.title}</span>
+                                            <span className="font-semibold text-gray-600 dark:text-gray-300">Title: </span>
+                                            <span className="text-gray-800 dark:text-white">{task.title}</span>
                                         </div>
                                         <div>
-                                            <span className="font-semibold text-gray-600">Category: </span>
-                                            <span className="text-gray-800">{task.category}</span>
+                                            <span className="font-semibold text-gray-600 dark:text-gray-300">Category: </span>
+                                            <span className="text-gray-800 dark:text-white">{task.category}</span>
                                         </div>
                                         <div>
-                                            <span className="font-semibold text-gray-600">Budget: </span>
-                                            <span className="text-gray-800">{task.budget}</span>
+                                            <span className="font-semibold text-gray-600 dark:text-gray-300">Budget: </span>
+                                            <span className="text-gray-800 dark:text-white">{task.budget}</span>
                                         </div>
                                         <div className="flex flex-wrap gap-2 pt-2">
                                             <button

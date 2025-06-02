@@ -19,7 +19,6 @@ const UpdateTask = () => {
         "Video Editing",
     ];
 
-    // Safely format date to yyyy-mm-dd
     const formatDate = (dateString) => {
         if (!dateString) return "";
         const date = new Date(dateString);
@@ -55,7 +54,7 @@ const UpdateTask = () => {
             .then((data) => {
                 if (data.modifiedCount > 0) {
                     toast.success("Task updated successfully!");
-                    navigate("/posted-tasks");
+                    navigate("/posted-task");
                 } else {
                     toast.warning("No changes were made.");
                 }
@@ -67,37 +66,35 @@ const UpdateTask = () => {
     };
 
     if (!taskData) {
-        return (
-            <Loader></Loader>
-        );
+        return <Loader />;
     }
 
     return (
         <div>
             <Navbar />
-            <div className="min-h-screen bg-gradient-to-tr from-indigo-500 via-green-400 to-blue-400 flex items-center justify-center py-10 px-4">
-                <div className="w-full max-w-2xl bg-gray-100 rounded-xl shadow-lg p-8">
-                    <h2 className="text-4xl pop font-bold text-center text-gray-800 mb-6">
+            <div className="min-h-screen bg-gradient-to-tr from-indigo-500 via-green-400 to-blue-400 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center py-10 px-4">
+                <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+                    <h2 className="text-4xl pop font-bold text-center text-gray-800 dark:text-white mb-6">
                         Update Task
                     </h2>
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>
-                            <label className="block pop text-gray-700 font-medium mb-1 text-xl">Task Title</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium mb-1 text-xl">Task Title</label>
                             <input
                                 type="text"
                                 name="title"
                                 defaultValue={taskData.title}
                                 required
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">Category</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">Category</label>
                             <select
                                 name="category"
                                 defaultValue={taskData.category}
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             >
                                 {categories.map((cat) => (
                                     <option key={cat} value={cat}>{cat}</option>
@@ -106,70 +103,70 @@ const UpdateTask = () => {
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">Description</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">Description</label>
                             <textarea
                                 name="description"
                                 rows="4"
                                 required
                                 defaultValue={taskData.description}
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">Image URL</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">Image URL</label>
                             <input
                                 type="text"
                                 name="image"
                                 defaultValue={taskData.image}
                                 required
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">Deadline</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">Deadline</label>
                             <input
                                 type="date"
                                 name="deadline"
                                 defaultValue={formatDate(taskData.deadline)}
                                 required
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">Budget</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">Budget</label>
                             <input
                                 type="text"
                                 name="budget"
                                 defaultValue={taskData.budget}
                                 required
-                                className="w-full pop p-3 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 border border-gray-400 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">User Name</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">User Name</label>
                             <input
                                 type="text"
                                 name="userName"
                                 defaultValue={taskData.userName}
                                 readOnly
                                 required
-                                className="w-full pop p-3 bg-gray-100 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 bg-gray-100 dark:bg-gray-700 border border-gray-400 dark:border-gray-600 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
                         <div>
-                            <label className="block pop text-gray-700 font-medium text-xl mb-1">User Email</label>
+                            <label className="block pop text-gray-700 dark:text-gray-200 font-medium text-xl mb-1">User Email</label>
                             <input
                                 type="email"
                                 name="userEmail"
                                 defaultValue={taskData.userEmail}
                                 readOnly
                                 required
-                                className="w-full pop p-3 bg-gray-100 border border-gray-400 rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
+                                className="w-full pop p-3 bg-gray-100 dark:bg-gray-700 border border-gray-400 dark:border-gray-600 dark:text-white rounded-md focus:ring-2 focus:ring-blue-400 outline-none"
                             />
                         </div>
 
