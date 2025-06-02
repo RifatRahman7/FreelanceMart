@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import Loader from "./Loader";
 
 const TaskDetails = () => {
   const { id } = useParams();
@@ -21,7 +22,9 @@ const TaskDetails = () => {
     return (
       <div>
         <Navbar />
-        <div className="text-center py-20 text-lg text-gray-600">Loading task details...</div>
+        <div>
+            <Loader></Loader>
+        </div>
         <Footer />
       </div>
     );

@@ -1,10 +1,11 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import { useNavigate } from 'react-router-dom'; // Add this import
+import { useNavigate } from 'react-router-dom';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { Typewriter } from 'react-simple-typewriter';
 
 const slides = [
   {
@@ -52,8 +53,28 @@ const BannerSlider = () => {
               }}
             >
               <div className="max-w-xl text-white">
-                <h2 className="pop text-3xl md:text-5xl font-extrabold mb-4">{slide.title}</h2>
-                <p className="pop text-lg md:text-xl mb-6">{slide.description}</p>
+                <h2 className="pop text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-green-300 via-blue-400 to-purple-500 bg-clip-text text-transparent">
+                  <Typewriter
+                    words={[slide.title]}
+                    loop={6}
+                    cursor
+                    cursorStyle="|"
+                    typeSpeed={80}
+                    deleteSpeed={40}
+                    delaySpeed={1500}
+                  />
+                </h2>
+                <p className="pop text-lg md:text-xl mb-6 text-white italic tracking-wide">
+                  <Typewriter
+                    words={[slide.description]}
+                    loop={2}
+                    cursor
+                    cursorStyle="|"
+                    typeSpeed={50}
+                    deleteSpeed={30}
+                    delaySpeed={1200}
+                  />
+                </p>
                 <button
                   className="bg-blue-600 btn hover:bg-blue-800 text-white pop py-3 px-6 rounded-lg font-semibold transition duration-200"
                   onClick={() => navigate(slide.path)}

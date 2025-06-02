@@ -13,13 +13,9 @@ const PostedTask = () => {
 
     useEffect(() => {
         if (user?.email) {
-            console.log("Fetching tasks for user:", user.email);
             fetch(`http://localhost:3000/my-tasks?email=${user.email}`)
                 .then(res => res.json())
-                .then(data => {
-                    console.log("My Tasks:", data);
-                    setMyTasks(data);
-                })
+                .then(data => setMyTasks(data))
                 .catch(err => console.error("Error fetching tasks:", err));
         }
     }, [user]);
@@ -59,54 +55,103 @@ const PostedTask = () => {
         <div>
             <Navbar />
             <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500 px-4 py-10">
-                <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-6">
-                    <h2 className="text-3xl font-bold text-center text-gray-800 mb-6 pop">My Posted Tasks</h2>
+                <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-4 sm:p-6">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-6 pop">
+                        My Posted Tasks
+                    </h2>
 
                     {myTasks.length === 0 ? (
-                        <p className="text-center text-gray-500 text-lg pop">You haven’t posted any tasks yet.</p>
+                        <p className="text-center text-gray-500 text-sm sm:text-lg pop">
+                            You haven’t posted any tasks yet.
+                        </p>
                     ) : (
-                        <div className="w-full overflow-x-auto">
-                            <table className="min-w-full text-sm sm:text-base text-left text-gray-700">
-                                <thead className="bg-blue-600 text-white pop">
-                                    <tr>
-                                        <th className="py-3 px-4 pop text-lg">Title</th>
-                                        <th className="py-3 px-4 pop">Category</th>
-                                        <th className="py-3 px-4 pop">Budget</th>
-                                        <th className="py-3 px-4 pop">Deadline</th>
-                                        <th className="py-3 px-4 pop text-center">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {myTasks.map(task => (
-                                        <tr key={task._id} className="border-b hover:bg-blue-50 transition duration-200">
-                                            <td className="py-3 px-4 pop font-semibold">{task.title}</td>
-                                            <td className="py-3 px-4 pop font-semibold">{task.category}</td>
-                                            <td className="py-3 px-4 pop font-semibold">{task.budget}</td>
-                                            <td className="py-3 px-4 pop font-semibold">{task.deadline}</td>
-                                            <td className="py-3 md:py-3 px-4 pop flex flex-wrap gap-2 justify-center">
-                                                <button
-                                                    onClick={() => navigate(`/update-task/${task._id}`)}
-                                                    className="btn bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md font-semibold"
-                                                >
-                                                    Update
-                                                </button>
-                                                <button
-                                                    onClick={() => handleDelete(task._id)}
-                                                    className="btn bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md font-semibold"
-                                                >
-                                                    Delete
-                                                </button>
-                                                <button
-                                                    onClick={() => navigate(`/task-bids/${task._id}`)}
-                                                    className="btn bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md font-semibold"
-                                                >
-                                                    Bids
-                                                </button>
-                                            </td>
+                        <div className="w-full">
+                            <div className="hidden md:block overflow-x-auto">
+                                <table className="min-w-full text-md text-left text-gray-700">
+                                    <thead className="bg-blue-600 text-white pop">
+                                        <tr>
+                                            <th className="py-3 px-4">Title</th>
+                                            <th className="py-3 px-4">Category</th>
+                                            <th className="py-3 px-4">Budget</th>
+                                            <th className="py-3 px-4 text-center">Actions</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        {myTasks.map(task => (
+                                            <tr
+                                                key={task._id}
+                                                className="border-b hover:bg-blue-50 transition duration-200"
+                                            >
+                                                <td className="py-3 px-4 font-semibold">{task.title}</td>
+                                                <td className="py-3 px-4 font-semibold">{task.category}</td>
+                                                <td className="py-3 px-4 font-semibold">{task.budget}</td>
+                                                <td className="py-3 px-4 flex gap-2 justify-center">
+                                                    <button
+                                                        onClick={() => navigate(`/update-task/${task._id}`)}
+                                                        className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
+                                                    >
+                                                        Update
+                                                    </button>
+                                                    <button
+                                                        onClick={() => handleDelete(task._id)}
+                                                        className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                    <button
+                                                        onClick={() => navigate(`/task-bids/${task._id}`)}
+                                                        className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                                                    >
+                                                        Bids
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div className="md:hidden space-y-4">
+                                {myTasks.map(task => (
+                                    <div
+                                        key={task._id}
+                                        className="bg-white rounded-md shadow-md p-3 space-y-2 text-sm"
+                                    >
+                                        <div>
+                                            <span className="font-semibold text-gray-600">Title: </span>
+                                            <span className="text-gray-800">{task.title}</span>
+                                        </div>
+                                        <div>
+                                            <span className="font-semibold text-gray-600">Category: </span>
+                                            <span className="text-gray-800">{task.category}</span>
+                                        </div>
+                                        <div>
+                                            <span className="font-semibold text-gray-600">Budget: </span>
+                                            <span className="text-gray-800">{task.budget}</span>
+                                        </div>
+                                        <div className="flex flex-wrap gap-2 pt-2">
+                                            <button
+                                                onClick={() => navigate(`/update-task/${task._id}`)}
+                                                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs"
+                                            >
+                                                Update
+                                            </button>
+                                            <button
+                                                onClick={() => handleDelete(task._id)}
+                                                className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-xs"
+                                            >
+                                                Delete
+                                            </button>
+                                            <button
+                                                onClick={() => navigate(`/task-bids/${task._id}`)}
+                                                className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs"
+                                            >
+                                                Bids
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     )}
                 </div>

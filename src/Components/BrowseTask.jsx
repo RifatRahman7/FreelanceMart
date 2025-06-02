@@ -20,7 +20,7 @@ const BrowseTask = () => {
              <div className=' text-center'>
                     <h1 className='text-4xl md:text-5xl  text-white font-bold p-5 pop bg-gradient-to-br from-green-500 via-green-400 to-blue-500 '>All Tasks</h1>
                 </div>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 bg-gradient-to-br from-green-400 via-blue-500 to-green-500 min-h-screen max-w-full md:px-20 mx-auto'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6 bg-gradient-to-br from-green-400 via-blue-500 to-green-500 min-h-screen max-w-full md:px-30 mx-auto'>
                
                 {
                 tasks.map(task =>(
