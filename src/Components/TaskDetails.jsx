@@ -10,7 +10,7 @@ const TaskDetails = () => {
   const [task, setTask] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/tasks/${id}`)
+    fetch(`https://freelance-mart-server.vercel.app/tasks/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setTask(data);

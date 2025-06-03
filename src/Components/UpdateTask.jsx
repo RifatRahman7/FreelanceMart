@@ -26,7 +26,7 @@ const UpdateTask = () => {
     };
 
     useEffect(() => {
-        fetch(`http://localhost:3000/tasks/${id}`)
+        fetch(`https://freelance-mart-server.vercel.app/tasks/${id}`)
             .then((res) => res.json())
             .then((data) => {
                 setTaskData(data);
@@ -43,7 +43,7 @@ const UpdateTask = () => {
         const formData = new FormData(form);
         const updatedTask = Object.fromEntries(formData.entries());
 
-        fetch(`http://localhost:3000/tasks/${id}`, {
+        fetch(`https://freelance-mart-server.vercel.app/tasks/${id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",

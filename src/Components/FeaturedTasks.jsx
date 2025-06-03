@@ -10,7 +10,7 @@ const FeaturedTasks = () => {
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/tasks/featured')
+    fetch('https://freelance-mart-server.vercel.app/tasks/featured')
       .then(res => res.json())
       .then(data => setTasks(data))
       .catch(err => console.error(err));

@@ -13,7 +13,7 @@ const PostedTask = () => {
 
     useEffect(() => {
         if (user?.email) {
-            fetch(`http://localhost:3000/my-tasks?email=${user.email}`)
+            fetch(`https://freelance-mart-server.vercel.app/my-tasks?email=${user.email}`)
                 .then(res => res.json())
                 .then(data => setMyTasks(data))
                 .catch(err => console.error("Error fetching tasks:", err));
@@ -31,7 +31,7 @@ const PostedTask = () => {
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/tasks/${id}`, {
+                fetch(`https://freelance-mart-server.vercel.app/tasks/${id}`, {
                     method: 'DELETE',
                 })
                     .then(res => res.json())
