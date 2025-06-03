@@ -5,6 +5,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet';
 
 const PostedTask = () => {
     const { user } = useContext(AuthContext);
@@ -53,6 +54,9 @@ const PostedTask = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Freelance-Mart-Posted-Task</title>
+            </Helmet>
             <Navbar />
             <div className="min-h-screen bg-gradient-to-br from-green-500 via-green-400 to-blue-500 px-4 py-10 dark:from-gray-800 dark:via-gray-900 dark:to-gray-950">
                 <div className="max-w-6xl mx-auto bg-white shadow-md rounded-lg p-4 sm:p-6 dark:bg-gray-800">
@@ -66,7 +70,6 @@ const PostedTask = () => {
                         </p>
                     ) : (
                         <div className="w-full">
-                            {/* Desktop Table */}
                             <div className="hidden md:block overflow-x-auto">
                                 <table className="min-w-full text-md text-left text-gray-700 dark:text-white">
                                     <thead className="bg-blue-600 text-white pop dark:bg-blue-700">
@@ -81,7 +84,7 @@ const PostedTask = () => {
                                         {myTasks.map(task => (
                                             <tr
                                                 key={task._id}
-                                                className="border-b hover:bg-blue-50 dark:hover:bg-gray-700 transition duration-200"
+                                                className="border-b hover:bg-blue-50 dark:hover:bg-gray-700"
                                             >
                                                 <td className="py-3 px-4 font-semibold">{task.title}</td>
                                                 <td className="py-3 px-4 font-semibold">{task.category}</td>
@@ -89,19 +92,19 @@ const PostedTask = () => {
                                                 <td className="py-3 px-4 flex gap-2 justify-center">
                                                     <button
                                                         onClick={() => navigate(`/update-task/${task._id}`)}
-                                                        className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
+                                                        className="bg-green-500 btn hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
                                                     >
                                                         Update
                                                     </button>
                                                     <button
                                                         onClick={() => handleDelete(task._id)}
-                                                        className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"
+                                                        className="bg-red-600 btn hover:bg-red-700 text-white px-3 py-1 rounded text-sm"
                                                     >
                                                         Delete
                                                     </button>
                                                     <button
                                                         onClick={() => navigate(`/task-bids/${task._id}`)}
-                                                        className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                                                        className="bg-blue-500 btn hover:bg-blue-600 text-white px-3 py-1 rounded text-sm"
                                                     >
                                                         Bids
                                                     </button>
@@ -112,7 +115,6 @@ const PostedTask = () => {
                                 </table>
                             </div>
 
-                            {/* Mobile Cards */}
                             <div className="md:hidden space-y-4">
                                 {myTasks.map(task => (
                                     <div
@@ -145,7 +147,7 @@ const PostedTask = () => {
                                                 Delete
                                             </button>
                                             <button
-                                                onClick={() => navigate(`/task-bids/${task._id}`)}
+                                                onClick={() => navigate(`/posted-task/${task._id}`)}
                                                 className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs"
                                             >
                                                 Bids

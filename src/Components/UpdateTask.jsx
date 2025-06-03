@@ -4,6 +4,8 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { toast } from "react-toastify";
 import Loader from "./Loader";
+import { Helmet } from "react-helmet";
+import Swal from "sweetalert2";
 
 const UpdateTask = () => {
     const { id } = useParams();
@@ -53,8 +55,16 @@ const UpdateTask = () => {
             .then((res) => res.json())
             .then((data) => {
                 if (data.modifiedCount > 0) {
+                    Swal.fire({
+                        title: "Success!",
+                        text: "Task updated successfully.",
+                        icon: "success",
+                        confirmButtonColor: "#3085d6",
+                        confirmButtonText: "OK",
+                    }).then(() => {
+                        navigate("/posted-task");
+                    });
                     toast.success("Task updated successfully!");
-                    navigate("/posted-task");
                 } else {
                     toast.warning("No changes were made.");
                 }
@@ -71,6 +81,9 @@ const UpdateTask = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Freelance-Mart-Update-Task</title>
+            </Helmet>
             <Navbar />
             <div className="min-h-screen bg-gradient-to-tr from-indigo-500 via-green-400 to-blue-400 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center py-10 px-4">
                 <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">

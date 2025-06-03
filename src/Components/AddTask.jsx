@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import { toast } from "react-toastify";
 import { AuthContext } from "../Provider/AuthProvider";
 import Swal from "sweetalert2";
+import { Helmet } from "react-helmet";
 
 const AddTask = () => {
     const { user } = useContext(AuthContext);
@@ -52,6 +53,9 @@ const AddTask = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Freelance-Mart-Add-task</title>
+            </Helmet>
             <Navbar />
             <div className="min-h-screen bg-gradient-to-tr from-indigo-500 via-green-400 to-blue-400 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center py-10 px-4">
                 <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">

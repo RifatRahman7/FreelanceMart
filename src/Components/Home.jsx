@@ -6,9 +6,13 @@ import FeaturedTasks from './FeaturedTasks';
 import WhyChooseUs from './WhyChooseUs';
 import TopCategories from './TopCategories';
 import HowItWorks from './HowItWorks';
+import { Helmet } from 'react-helmet';
 const Home = () => {
     return (
         <div>
+            <Helmet>
+                <title>Freelance-Mart-Home</title>
+            </Helmet>
             <Navbar></Navbar>
             <BannerSlider></BannerSlider>
             <FeaturedTasks></FeaturedTasks>

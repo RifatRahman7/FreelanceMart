@@ -6,7 +6,7 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { GoogleAuthProvider } from "firebase/auth";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-// import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -49,9 +49,9 @@ const Login = () => {
 
   return (
     <div className="bg-gradient-to-b from-green-500 to-blue-400 dark:from-gray-800 dark:to-gray-900 min-h-screen">
-      {/* <Helmet>
+      <Helmet>
         <title>Login</title>
-      </Helmet> */}
+      </Helmet>
       <ToastContainer theme="colored" />
       <Navbar />
       <div className="flex items-center justify-center min-h-screen">

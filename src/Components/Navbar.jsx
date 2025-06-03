@@ -66,7 +66,6 @@ const Navbar = () => {
                     </div>
 
                     <div className="hidden md:flex items-center space-x-4 relative">
-                        {/* Theme Toggle Button */}
                         <ModeButton />
 
                         {user ? (
@@ -103,16 +102,16 @@ const Navbar = () => {
                         )}
                     </div>
 
-                    {/* Mobile menu toggle */}
-                    <div className="md:hidden">
+                    <div className="md:hidden flex items-center space-x-3">
+                        <ModeButton />
                         <button onClick={toggleMenu} className="text-gray-700 dark:text-white focus:outline-none">
                             {isOpen ? <X size={26} /> : <Menu size={26} />}
                         </button>
                     </div>
+
                 </div>
             </div>
 
-            {/* Mobile menu */}
             <div
                 className={`md:hidden flex flex-col items-start bg-white dark:bg-gray-900 px-4 pb-4 space-y-2 transform transition-all duration-300 ease-in-out origin-top ${isOpen ? 'scale-y-100 opacity-100 max-h-[500px]' : 'scale-y-0 opacity-0 max-h-0 overflow-hidden'
                     }`}

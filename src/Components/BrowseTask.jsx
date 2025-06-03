@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from './Navbar';
-import { Link } from 'react-router-dom'; // Fixed incorrect import
+import { Link } from 'react-router-dom';
 import Footer from './Footer';
+import { Helmet } from 'react-helmet';
 
 const BrowseTask = () => {
     const [tasks, setTasks] = useState([]);
@@ -15,8 +16,11 @@ const BrowseTask = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Freelance-Mart-Browse-task</title>
+            </Helmet>
             <Navbar />
-            
+
             <div className="text-center">
                 <h1 className="text-4xl md:text-5xl text-white font-bold p-5 pop bg-gradient-to-br from-green-500 via-green-400 to-blue-500 dark:from-gray-800 dark:via-gray-900 dark:to-gray-950">
                     All Tasks
