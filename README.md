@@ -1,12 +1,8 @@
 # 🧑‍💻 FreelanceMart
 
+Live link: https://freelancemart-bdbaa.web.app/
+
 FreelanceMart is a simple and functional freelancing platform where users can post jobs, edit tasks, update task details, and manage their listings. The platform is designed using CRUD operations and provides a clean and user-friendly interface for job/task management.
-
-## 🔗 Live Website
-
-👉 [FreelanceMart Live](https://freelancemart-bdbaa.web.app/)
-
----
 
 
 ## 🚀 Core Features
