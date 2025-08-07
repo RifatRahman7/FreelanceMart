@@ -36,9 +36,27 @@ FreelanceMart is a simple and functional freelancing platform where users can po
 
 
 
-## 📦 Dependencies
+⚙️ How to Run Locally
 
-Install these dependencies before running locally:
+Clone the repo
+Navigate to client & install dependencies
 
 bash
-npm install react react-dom react-router-dom axios tailwindcss daisyui
+
+cd client
+
+npm install
+
+npm run dev
+
+Navigate to server & install dependencies
+
+bash
+
+cd server
+
+npm install
+
+npm run start
+
+Set environment variables in .env file (Firebase, Mongo URI, etc.)
